@@ -1,0 +1,1060 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Unavoidable sets and discontinuous entropy thresholds in finite-state shifts},
+  pdfauthor={Chi-Linked}
+}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+% Abbreviated title for running head (<=35 characters):
+% Entropy thresholds in shifts
+\title{Unavoidable sets and discontinuous entropy thresholds in finite-state shifts}
+\author{Chi-Linked\\[4pt]
+\small \href{https://github.com/Chi-Linked/word-avoidance}{\texttt{github.com/Chi-Linked/word-avoidance}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When forbidding a set $D$ of length-$k$ words from a symbolic shift $X$,
+two natural thresholds arise: making the subshift $X_D$ avoiding $D$
+empty (so $D$ is unavoidable), or merely forcing its topological entropy
+$h(X_D)$ to zero. We prove that both thresholds coincide to leading
+order across general sofic shifts. In any positive-entropy shift
+presented by a finite strongly connected labelled graph with positive
+Markov transition probabilities, the minimum stationary probability
+$\mu(D)$ for zero entropy and for unavoidability both equal
+$1/k+O(\log k/k^2)$. Moreover, the worst-case entropy undergoes a
+discontinuous jump at probability $1/k$: below any fixed multiple
+$\alpha/k$ ($\alpha<1$) under the measure of maximal entropy, the
+worst-case entropy loss is only $O(1/k)$, whereas nonempty zero-entropy
+subshifts already arise at size at most $\lfloor(q^k-q)/k\rfloor$ in the
+full $q$-shift. Finally, a Cauchy--Schwarz splicing argument proves that
+the minimum sizes of zero-entropy and unavoidable sets are
+asymptotically equal in every vertex shift defined by an irreducible
+$0$--$1$ matrix with Perron root $\lambda>1$, and we determine exact
+leading constants in regular and irregular cases.
+\end{abstract}
+
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 37B10, 68R15; Secondary 05C20, 94A17.\\
+\noindent\textbf{Keywords:} subshift of finite type, sofic shift, unavoidable set, topological entropy, Parry measure, open syncmer, de Bruijn graph.
+
+\section{Introduction}
+
+Suppose we forbid a set $D$ of length-$k$ words from a shift space $X$
+of two-sided infinite sequences, leaving the subshift $X_D\subseteq X$
+of all sequences containing no word from $D$. How large must $D$ be to
+collapse $X_D$? Two thresholds stand out. At the stronger threshold,
+$X_D$ becomes empty: every two-sided sequence in $X$ must contain a word
+of $D$, and $D$ is called \emph{unavoidable} in $X$. At the weaker
+threshold, $X_D$ may still be nonempty, but its exponential word-growth
+rate, the topological entropy $h(X_D)$, drops to zero. For example, on
+the binary alphabet $\{0,1\}$ at length $k=2$, forbidding $D=\{11\}$
+leaves the Golden Mean shift with positive entropy
+$\log((1+\sqrt{5})/2)$. Forbidding $D=\{00,11\}$ destroys exponential
+growth while leaving the period-$2$ orbit $(01)^\infty$ ($h(X_D)=0$),
+and adding $01$ makes $D=\{00,01,11\}$ unavoidable ($X_D=\emptyset$).
+
+In a finite-state graph presentation of $X$, this contrast has a simple
+combinatorial meaning. Deleting an unavoidable set $D$ destroys
+\emph{every} directed cycle in the $(k-1)$-block graph of $X$. Forcing
+$h(X_D)=0$, by contrast, only eliminates branching inside every
+recurrent component while still permitting arbitrarily many disjoint
+simple cycles. One might therefore expect zero entropy to require far
+fewer forbidden words than full unavoidability. We prove that the two
+thresholds are in fact asymptotically identical across general sofic
+shifts, both in stationary probability and in cardinality. Moreover,
+below the $1/k$ threshold the worst-case entropy stays within $O(1/k)$
+of full entropy before dropping abruptly to zero right at $1/k$.
+
+\subsection{Setup and stationary probability threshold}
+
+Let $G$ be a finite strongly connected directed graph whose edges carry
+labels from a finite alphabet $\Sigma$, with parallel edges allowed. Let
+$X\subseteq\Sigma^{\mathbb{Z}}$ be the \emph{sofic shift} of label
+sequences of two-sided infinite walks in $G$ \cite{LindMarcus2021}. A
+presentation $G$ is \emph{right-resolving} if outgoing edges from each
+vertex carry distinct labels; every irreducible sofic shift admits a
+finite strongly connected right-resolving presentation
+\cite[\S3.3]{LindMarcus2021}. Write $\mathcal{L}_m(X)$ for the set of
+length-$m$ words (factors) appearing in sequences of $X$. For a
+forbidden set $D\subseteq\mathcal{L}_k(X)$, let $X_D$ be the subshift of
+sequences in $X$ avoiding $D$, and write
+\[
+ h(X_D)=\lim_{m\to\infty}\frac{1}{m}\log|\mathcal{L}_m(X_D)|
+\]
+for its topological entropy. All logarithms in this paper are natural,
+and we set $h(\emptyset)=0$.
+
+Equip each edge $e$ of $G$ with a positive transition probability
+$p_e>0$ summing to~$1$ on outgoing edges at each vertex, and let $\mu$
+denote the induced stationary probability law on label sequences, with
+$\mu(D)$ the stationary probability that a random length-$k$ block lies
+in $D$.
+
+\begin{theorem}\label{thm:stationary-unavoidable}
+Suppose $G$ is finite and strongly connected with positive edge
+probabilities, and $X$ has positive topological entropy. Then, as
+$k\to\infty$,
+\[
+ \min_{h(X_D)=0}\mu(D)
+ =\frac{1}{k}+O\!\left(\frac{\log k}{k^2}\right),\qquad
+ \min_{D\textup{ unavoidable in }X}\mu(D)
+ =\frac{1}{k}+O\!\left(\frac{\log k}{k^2}\right),
+\]
+where the minima range over sets $D\subseteq\mathcal{L}_k(X)$.
+Moreover, for any letter $z$ appearing in $X$, an unavoidable set
+attaining the upper estimate can be chosen with
+$\mu(\{w\in D:w_1\ne z\})=O(e^{-ck})$ for some $c>0$. The implied
+constants may depend on the presentation and transition probabilities.
+\end{theorem}
+
+On the full $q$-shift $\Sigma^{\mathbb{Z}}$ ($q=|\Sigma|\ge2$),
+represented by the de Bruijn graph $B_q(k)$ with vertex set
+$\Sigma^{k-1}$ and edges labelled by $\Sigma^k$
+\cite{deBruijn1946Cycles}, unavoidable sets have a classical history.
+Sch{\"u}tzenberger proved the asymptotic $q^k/k$
+\cite{Schutzenberger1964}. Golomb \cite{Golomb1967}, Lempel
+\cite{Lempel1971}, Mykkeltveit \cite{Mykkeltveit1972}, Saker and Higgins
+\cite{SakerHiggins2002,HigginsSaker2006}, and Champarnaud, Hansel and
+Perrin \cite{ChamparnaudHanselPerrin2004} established that the exact
+minimum size of an unavoidable set of length-$k$ words is the necklace
+count $N_q(k)=\frac{1}{k}\sum_{e\mid k}\varphi(k/e)q^e$.
+
+Under the weaker requirement of positive entropy or nonemptiness, Miller
+proved a general nonemptiness criterion for forbidden sets of varying
+word lengths \cite{Miller2012}. For uniform length $k$
+in the binary full shift, Quas proved $h(X_D)>0$ whenever
+$|D|\le\alpha 2^k/k$ for any fixed $\alpha<1/2$ and large $k$
+\cite{Quas2017}, in the discussion where Pavlov expected the sharp
+threshold $\alpha<1$ \cite{Pavlov2017Forbidden}. Pavlov
+\cite[Theorem~4.1]{Pavlov2022} and Rosenfeld
+\cite[Corollary~19]{Rosenfeld2025Entropy} proved general variable-length
+positive-entropy criteria; for uniform length $k$, Rosenfeld's
+coefficient $(1-1/k)^{k-1}$ tends to $1/e$. Ramsey
+\cite{Ramsey2024MultiWord} bounded entropy loss under multi-word
+perturbations for small forbidden sets.
+Theorem~\ref{thm:stationary-unavoidable} establishes the sharp constant
+$1$ for zero entropy and extends the threshold to arbitrary strongly
+connected Markov presentations.
+
+For the upper bound of Theorem~\ref{thm:stationary-unavoidable}, we
+select a length-$k$ word whenever its first length-$\ell$ block is
+smallest among its $k-\ell+1$ consecutive length-$\ell$ blocks under a
+random linear order that places blocks starting with $z$ first. In
+sequence sketching, this local rule is Edgar's \emph{first-position open
+syncmer} \cite{Edgar2021Syncmers}, part of the literature on minimizers
+\cite{MarcaisDeBlasioKingsford2018}, universal hitting sets
+\cite{ZhengKingsfordMarcais2021}, and local $k$-mer selection
+\cite{ShawYu2022}. We extend its analysis to arbitrary strongly
+connected Markov presentations and pair it with a matching
+rotation-invariant closed-walk lower bound.
+
+\subsection{A discontinuous entropy threshold below \texorpdfstring{$1/k$}{1/k}}
+
+Replacing fixed-prefix counting in the closed-walk lower bound by the
+Shannon entropy chain rule reveals a sharp jump in the worst-case
+entropy at probability $1/k$ (Figure~\ref{fig:entropy-jump}). Below
+probability $\alpha/k$ for any fixed $\alpha<1$, the worst-case entropy
+drops by only $O(1/k)$ relative to $h(X)$; right at probability
+$(1+o(1))/k$, there already exist nonempty subshifts of zero entropy.
+
+\begin{theorem}\label{thm:entropy-jump}
+The worst-case entropy below probability $1/k$ behaves as follows.
+\begin{enumerate}
+ \item In the full $q$-shift ($q\ge2$), for every integer $k\ge1$, every
+ set $D\subseteq\Sigma^k$ with density $\rho=|D|/q^k$, and every
+ integer $L\ge k$ with $L\rho<1$,
+ \begin{equation}\label{eq:full-shannon}
+  h(X_D)\ge\log q+\frac{\log(1-L\rho)}{L-k+1}.
+ \end{equation}
+ Consequently, for every fixed $0<\alpha<1$,
+ \[
+  \min_{\substack{D\subseteq\Sigma^k\\ |D|\le\alpha q^k/k}} h(X_D)
+  =\log q-\Theta_{q,\alpha}(k^{-1})
+ \]
+ as $k\to\infty$. By contrast, for every $q\ge2$ there exists
+ $D\subseteq\Sigma^k$ such that $X_D$ is nonempty and $h(X_D)=0$, with
+ $|D|=q-1$ when $k=1$ and $|D|\le\lfloor(q^k-q)/k\rfloor$ for every
+ $k\ge2$.
+ \item More generally, let $X$ be an irreducible sofic shift of positive
+ topological entropy with unique measure of maximal entropy $\mu$. For
+ every fixed $0<\alpha<1$, if $D\subseteq\mathcal{L}_k(X)$ satisfies
+ $\mu(D)\le\alpha/k$, then
+ \[
+  h(X_D)\ge h(X)-O_{X,\alpha}(k^{-1})
+ \]
+ uniformly in $D$ as $k\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,x=5.6cm,y=3.0cm]
+  % Axes
+  \draw[->,thick] (0,0) -- (1.42,0) node[right,font=\small] {$|D|/(q^k/k)$};
+  \draw[->,thick] (0,0) -- (0,1.22) node[above,font=\small] {$\min h(X_D)$};
+
+  % Reference lines
+  \draw[dashed,black!45] (0,1) -- (1.0,1);
+  \draw[dashed,black!45] (1,0) -- (1,1);
+
+  % Labels on axes
+  \node[left,font=\small] at (0,1) {$\log q$};
+  \node[left,font=\small] at (0,0) {$0$};
+  \node[below,font=\small] at (0.5,0) {$\alpha<1$};
+  \node[below,font=\small] at (1,0) {$1$};
+
+  % Subcritical lower-bound band (illustrating large-k behavior)
+  \draw[very thick,black] (0,1) -- (0.985,1);
+  \draw[thick,dotted,black!75] plot[smooth,domain=0:0.93,samples=40]
+    (\x,{1 - 0.045*\x/(1.02-\x)});
+  \node[font=\footnotesize,above right] at (0.08,1.02)
+    {limit as $k\to\infty$ (loss $\Theta_{q,\alpha}(1/k)$ for fixed $\alpha<1$)};
+  \node[font=\footnotesize,below left,align=right] at (0.76,0.72)
+    {finite-$k$ worst-case\\[1pt]entropy lower bound~\eqref{eq:full-shannon}};
+
+  % Discontinuity at 1
+  \draw[thick,fill=white] (1,1) circle (2.2pt);
+  \fill[black] (1,0) circle (2.2pt);
+  \draw[very thick,black] (1,0) -- (1.35,0);
+  \node[font=\footnotesize,above right,align=left] at (1.03,0.12)
+    {nonempty $X_D$ with $h(X_D)=0$\\[1pt]already at $|D|\le\lfloor(q^k-q)/k\rfloor$};
+\end{tikzpicture}
+\caption{The discontinuous entropy threshold of
+Theorem~\ref{thm:entropy-jump}(1) in the full $q$-shift. For every fixed
+$\alpha<1$, worst-case entropy remains $\log q-\Theta_{q,\alpha}(1/k)$
+as $k\to\infty$, whereas at normalized size approaching~$1$, nonempty
+zero-entropy subshifts already exist.}
+\label{fig:entropy-jump}
+\end{figure}
+
+\subsection{Cardinality equivalence and leading constants for vertex shifts}
+
+For a general shift $X$, let $U_X(k)$ denote the minimum cardinality of
+an unavoidable set $D\subseteq\mathcal{L}_k(X)$, let $Z_X(k)$ denote the
+minimum cardinality of a set $D\subseteq\mathcal{L}_k(X)$ satisfying
+$h(X_D)=0$, and let $C_X(k)$ count the periodic orbits of $X$ whose
+least periods divide $k$. Because distinct periodic orbits whose least
+periods divide $k$ use disjoint sets of length-$k$ words, we always have
+\[
+ C_X(k)\le U_X(k)\qquad\text{and}\qquad Z_X(k)\le U_X(k).
+\]
+Champarnaud, Hansel and Perrin asked when exact equality $U_X(k)=C_X(k)$
+holds for shifts of finite type
+\cite[Conclusion]{ChamparnaudHanselPerrin2004}.
+
+A \emph{vertex shift} is the shift of two-sided vertex sequences of walks
+in a directed graph with $0$--$1$ adjacency matrix $M$
+\cite[Chapter~2]{LindMarcus2021}. When $M$ is irreducible with Perron
+root $\lambda>1$, its unique measure of maximal entropy is the
+\emph{Parry measure} \cite{Parry1964}, under which a length-$k$ word $w$
+has probability $l_{w_1}r_{w_k}/\lambda^{k-1}$ determined by the left
+and right Perron eigenvectors $l,r>0$ (normalized by $l^\top r=1$).
+Because these cylinder probabilities vary with both endpoints when $M$
+is irregular, equality of minimum stationary probabilities in
+Theorem~\ref{thm:stationary-unavoidable} does not by itself equate the
+minimum cardinalities $Z_X(k)$ and $U_X(k)$. Our third main theorem
+bridges this gap via a Cauchy--Schwarz splicing argument.
+
+\begin{theorem}\label{thm:zero-vs-unavoidable}
+Let $M$ be an irreducible $0$--$1$ adjacency matrix with Perron root
+$\lambda>1$, and let $X$ be its vertex shift. Then
+\[
+ 0\le U_X(k)-Z_X(k)
+ =O_M\!\left(\frac{\lambda^{k-1}}{k}\sqrt{\frac{\log k}{k}}\right)
+\]
+as $k\to\infty$; in particular, $Z_X(k)/U_X(k)\to 1$.
+\end{theorem}
+
+In Section~\ref{sec:vertex-shifts} we also determine the exact leading
+constants for several families of vertex shifts. When $M$ is strongly
+connected with constant row sum $d\ge2$,
+Corollary~\ref{cor:regular-unavoidable} yields
+$U_X(k)\sim Z_X(k)\sim d^{k-1}/(\pi_*k)$, where $\pi_*=\max_i\pi_i$ for
+the stationary distribution $\pi$ of $M/d$. This recovers the Kautz
+digraph feedback asymptotic
+\cite{XuWuHuangYang2007Kautz,XuYinZhangHuang2014} and characterizes
+exactly when $U_X(k)/C_X(k)\to 1$ along multiples of the period.
+
+For general primitive matrices, Proposition~\ref{prop:two-ended} gives a
+two-ended extension upper bound. Whenever $M$ has an all-ones row or
+column, this bound matches the periodic-orbit count and yields
+$Z_X(k)\sim U_X(k)\sim C_X(k)$, including
+$Z_{\mathrm{GM}}(k)\sim\phi^k/k$ on the Golden Mean shift. On an
+explicit four-state shift, the two-ended bound strictly beats both
+one-ended Perron bounds and pins down the exact leading constant $5/2$.
+By contrast, Example~\ref{ex:irregular-shifts}(3) shows that periodicity
+in complete bipartite shifts prevents $kU_X(k)/\lambda^{k-1}$ from
+converging.
+
+\medskip
+\noindent\textbf{Organization.} Sections~\ref{sec:stationary},
+\ref{sec:entropy}, and~\ref{sec:vertex-shifts} prove
+Theorems~\ref{thm:stationary-unavoidable}, \ref{thm:entropy-jump},
+and~\ref{thm:zero-vs-unavoidable} together with their corollaries and
+examples. Section~\ref{sec:open} collects two open problems on primitive
+vertex shifts and exact periodic-orbit sharpness.
+
+\section{Stationary probability threshold via circular walks}\label{sec:stationary}
+
+Let $G$ be a finite strongly connected digraph with labelled edges
+(parallel edges allowed), let $X$ be the shift of label sequences of
+two-sided paths in $G$, and equip each edge $e$ with a positive
+probability $p_e$ summing to~$1$ on outgoing edges at each vertex. Write
+$P_{uv}$ for the total probability on edges from $u$ to $v$, $\pi$ for
+the stationary distribution of $P$, and $\mu$ for the induced stationary
+law on label sequences, with $\mu(D)$ denoting the probability that the
+label block at positions $1,\ldots,k$ lies in $D$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:stationary-unavoidable}]
+Let $\delta$ be the period of $G$. For a sufficiently large multiple
+$L\ge k$ of $\delta$, assign to each rooted closed walk of length $L$
+probability proportional to $\prod_{i=1}^L p_{e_i}$. The normalizing
+factor is $T_L=\operatorname{tr}(P^L)$, and the resulting law $\nu_L$ is
+invariant under cyclic rotation of the edge list. For a prescribed
+length-$k$ edge path from $u$ to $v$, its probability as the initial
+path under $\nu_L$ is
+\[
+ \frac{(P^{L-k})_{vu}}{T_L}\prod_{i=1}^k p_{e_i}.
+\]
+Applying Perron--Frobenius to $P^\delta$ on each cyclic class gives
+$(P^m)_{vu}=\delta\pi_u(1+O(\tau^m))$ for some $0<\tau<1$ whenever $m$
+lies in the residue class of paths from $v$ to $u$. Since
+$\delta\mid L$, the length $L-k$ has the required residue and
+$T_L=\delta(1+O(\tau^L))$. Summing over length-$k$ paths with labels in
+$D$ yields
+\begin{equation}\label{eq:closed-walk-transfer}
+ \nu_L(D)=\bigl(1+O(\tau^{L-k})\bigr)\mu(D)
+\end{equation}
+uniformly in $D$. Moreover, a length-$L$ edge walk from $u_0$ to $u_L$
+has density $\mathbf{1}_{\{u_L=u_0\}}/(T_L\pi_{u_0})$ under $\nu_L$
+relative to the stationary path law $\mathbb{P}_{\mathrm{stat}}$, so
+every event $\mathcal{A}$ on length-$L$ edge walks satisfies
+\begin{equation}\label{eq:path-compare}
+ \nu_L(\mathcal{A})
+ \le\frac{1}{T_L\min_u\pi_u}\,\mathbb{P}_{\mathrm{stat}}(\mathcal{A}).
+\end{equation}
+
+We next note that there exist constants $K<\infty$ and $0<\sigma<1$ such
+that, conditional on the past path, any prescribed future label block of
+length $m$ has probability at most $K\sigma^m$. Indeed, if all future
+labels were uniquely determined from some state, strong connectivity
+would propagate this property to every state, bounding
+$|\mathcal{L}_m(X)|$ by $|V(G)|$ and contradicting $h(X)>0$. Hence there
+is a common length $b_0$ such that at least two distinct length-$b_0$
+label blocks arise from every state. Because all edge probabilities are
+positive, the maximum probability of any $b_0$-block is at most $1-\eta$
+for some $\eta>0$, uniformly over states, and iterating over disjoint
+$b_0$-blocks yields $K\sigma^m$.
+
+\emph{Lower bound.} Let $\mathcal{E}$ be the event that a length-$L$
+walk is closed and all $L$ of its circular $k$-words avoid $D$, and put
+$a=\nu_L(\mathcal{E})$. By~\eqref{eq:path-compare}, some fixed initial
+length-$(k-1)$ edge path $\gamma_0$ has conditional probability at least
+$T_L(\min_u\pi_u)a$ of being completed to a walk in $\mathcal{E}$. Each
+prescribed label string of length $L-k+1$ completing $\gamma_0$ has
+conditional probability at most $K\sigma^{L-k+1}$. For each of the $R$
+distinct completing suffix label strings, choose one completing walk and
+rotate it so that it begins immediately after $\gamma_0$. These $R$
+rotated closed walks all start and end at the terminal vertex of
+$\gamma_0$ and all finish with $\gamma_0$, so they can be concatenated
+in any order into two-sided infinite walks whose $k$-factors all avoid
+$D$. Because their length-$L$ label words are pairwise distinct, we have
+$h(X_D)\ge L^{-1}\log R$ whenever $R\ge1$ (and $a=0$ when $R=0$), whence
+\begin{equation}\label{eq:avoid-entropy}
+ a\le \frac{K}{T_L\min_u\pi_u}\,e^{Lh(X_D)}\sigma^{L-k+1}.
+\end{equation}
+Choose $L$ to be the least multiple of $\delta$ at least $k+B\log k$.
+For $B$ sufficiently large, the relative error
+in~\eqref{eq:closed-walk-transfer} is $O(k^{-3})$, and
+\eqref{eq:avoid-entropy} gives $a=O(k^{-3})$ whenever $h(X_D)=0$. By
+rotation invariance and the union bound over the $L$ starting positions,
+$1-a\le L\nu_L(D)$. Transferring back to $\mu$
+via~\eqref{eq:closed-walk-transfer} yields
+$\mu(D)\ge 1/k - O(\log k/k^2)$.
+
+\emph{Upper bound.} Fix a letter $z$ appearing in $X$ and a block length
+$\ell=\lceil B'\log k\rceil$, with $s=k-\ell+1$. Order the words of
+length $\ell$ by ranking those beginning with $z$ (the \emph{preferred}
+blocks) before all others, using a uniformly random linear order within
+that preferred class and any fixed linear order on the remaining
+$\ell$-blocks. Select an admissible length-$k$ word in $D$ if its first
+$\ell$-block is minimum among its $s$ consecutive $\ell$-blocks
+(breaking ties in favor of the first block; this is Edgar's
+first-position open-syncmer rule \cite{Edgar2021Syncmers}). For every
+linear order, $D$ is unavoidable in $X$: any two-sided sequence
+$x\in X$ contains only finitely many distinct $\ell$-blocks, so some
+$\ell$-block occurring in $x$ is least among those present in $x$, and
+any occurrence of it starts a selected length-$k$ word in $D$.
+
+Any selected word beginning with a letter other than $z$ contains no $z$
+in its first $s$ positions. Since $G$ is strongly connected and every
+edge has positive probability, there exist $r_0\ge1$ and $\varepsilon>0$
+such that, from every state, the probability of seeing $z$ within $r_0$
+steps is at least $\varepsilon$. Splitting into disjoint $r_0$-blocks
+shows both that $\mu(\{w\in D:w_1\ne z\})=O(e^{-c_0 s})=O(e^{-ck})$
+(for positive constants $c_0$ and $c<c_0$) uniformly over all orders and
+that a stationary length-$L$ word contains at least $\gamma L$
+occurrences of $z$ outside an event of exponentially small probability
+(for a fixed $\gamma>0$), because the indicators of seeing $z$ in
+successive $r_0$-blocks stochastically dominate independent Bernoulli
+trials.
+
+In a stationary word, any two specified $\ell$-blocks agree with
+probability at most $K\sigma^\ell$, even if they overlap: conditional on
+the past path up to the start of the second block, equality forces each
+subsequent letter of the second block to copy the letter at the fixed
+displacement, prescribing a single length-$\ell$ continuation by
+induction. Carrying both bounds from the stationary path law to $\nu_L$
+via~\eqref{eq:path-compare} (rotating any pair of circular $\ell$-blocks
+into the first $\lfloor L/2\rfloor+\ell$ positions) and choosing $B'$
+sufficiently large ensures that the $\nu_L$-probability of either having
+fewer than $\gamma L$ occurrences of $z$ or having any repeated circular
+$\ell$-block is $O(k^{-2})$.
+
+On any remaining closed walk (using the same closed-walk length $L$ as
+in the lower bound) with $N\ge\gamma L$ occurrences of $z$ and $L$
+distinct circular $\ell$-blocks, put $r=L-s=O(\log k)$. Every circular
+window of $s$ consecutive positions contains at least $N-r$ preferred
+blocks (with $N-r>0$ for large $k$). Because preferred blocks are ranked
+ahead of all other blocks, no position starting outside $z$ can be
+minimal in its $s$-window. Since all $L$ circular $\ell$-blocks are
+distinct, the $\ge N-r$ preferred blocks in any $s$-window are pairwise
+distinct, so under the uniformly random order on preferred blocks each
+position starting at $z$ is selected with probability at most
+$1/(N-r)$. Averaging over the $L$ rotations gives selection probability
+at most
+\[
+ \frac{N}{L(N-r)}=\frac{1}{L}+O\!\left(\frac{\log k}{k^2}\right).
+\]
+Adding $O(k^{-2})$ for the exceptional walks, transferring from $\nu_L$
+to $\mu$ via~\eqref{eq:closed-walk-transfer}, and choosing a linear
+order with stationary probability at most the mean completes the proof.
+\end{proof}
+
+\section{The discontinuous entropy drop below \texorpdfstring{$1/k$}{1/k}}\label{sec:entropy}
+
+We now prove Theorem~\ref{thm:entropy-jump}, showing that for each fixed
+$0<\alpha<1$, avoiding a forbidden set of probability at most $\alpha/k$
+under the measure of maximal entropy costs only $O(1/k)$ in topological
+entropy, whereas there exist forbidden sets of probability $(1+o(1))/k$
+forcing zero entropy (already of size at most $\lfloor(q^k-q)/k\rfloor$
+for every $k\ge2$, and $q-1$ for $k=1$, in the full $q$-shift).
+Throughout this section, $H(\cdot)$ denotes natural-logarithm Shannon
+entropy.
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy-jump}]
+\emph{Part~(1), lower bound.} Draw a uniformly random rooted circular
+word $(W_1,\ldots,W_L)\in\Sigma^L$. Each of its $L$ circular $k$-factors
+is uniformly distributed on $\Sigma^k$ (including when $L=k$), so the
+event $\mathcal{E}$ that all $L$ circular $k$-factors avoid $D$ has
+probability $a\ge 1-L\rho>0$. Condition on $\mathcal{E}$. The
+conditioned law is uniform on $aq^L$ words and invariant under cyclic
+rotation, so $H(W_1,\ldots,W_L)=L\log q+\log a$. Put
+$t=H(W_k\mid W_1,\ldots,W_{k-1})$. For each $j\in\{k,\ldots,L\}$,
+conditioning and rotation invariance give
+\[
+ H(W_j\mid W_1,\ldots,W_{j-1})
+ \le H(W_j\mid W_{j-k+1},\ldots,W_{j-1})=t,
+\]
+and $H(W_1,\ldots,W_{k-1})\le (k-1)\log q$. By the chain rule,
+\begin{equation}\label{eq:chain-rule}
+ L\log q+\log a\le (k-1)\log q+(L-k+1)t.
+\end{equation}
+
+For $k=1$, the independent process with marginal $W_1$ avoids $D$ and
+has entropy rate $t$, so $h(X_D)\ge t$. For $k\ge2$, let $\mu_k$ and
+$\mu_{k-1}$ be the conditioned laws of $(W_1,\ldots,W_k)$ and
+$(W_1,\ldots,W_{k-1})$. By rotation invariance,
+$\sum_{x\in\Sigma}\mu_k(xv)=\mu_{k-1}(v)=\sum_{y\in\Sigma}\mu_k(vy)$ for
+every $v\in\Sigma^{k-1}$. On the support of $\mu_{k-1}$, defining
+transition probabilities
+$P(v_1\cdots v_{k-1}\to v_2\cdots v_{k-1}y)=\mu_k(vy)/\mu_{k-1}(v)$
+produces a stationary order-$(k-1)$ Markov chain whose transitions all
+avoid $D$. Every positive-probability state has both incoming and
+outgoing positive transitions, so every finite positive-probability
+trajectory extends to a two-sided sequence in $X_D$ and lies in
+$\mathcal{L}_n(X_D)$. Its length-$n$ entropy satisfies
+\[
+ \log|\mathcal{L}_n(X_D)|
+ \ge H(W_1,\ldots,W_{k-1})+(n-k+1)t
+\]
+for every $n\ge k$; dividing by $n$ and letting $n\to\infty$ gives
+$h(X_D)\ge t$. Substituting $a\ge 1-L\rho$ into~\eqref{eq:chain-rule}
+proves~\eqref{eq:full-shannon}.
+
+For fixed $0<\alpha<1$ and $\rho\le\alpha/k$, take
+$L=\lfloor(1+\alpha)k/(2\alpha)\rfloor$. For all
+$k\ge 2\alpha/(1-\alpha)$, we have $L\ge k$,
+$1-L\rho\ge(1-\alpha)/2$, and $L-k+1>k(1-\alpha)/(2\alpha)$, whence
+\[
+ 0\le\log q-h(X_D)
+ \le\frac{2\alpha}{(1-\alpha)k}\log\frac{2}{1-\alpha}.
+\]
+
+\emph{Part~(1), matching upper bound.} Fix distinct letters
+$0,1\in\Sigma$, let $m=\lceil\log_q(k/\alpha)\rceil$ (so $m\le k$ for
+large $k$), and let $D\subseteq\Sigma^k$ consist of all length-$k$ words
+beginning with $u=0^{m-1}1$. Then
+$\alpha/(qk)<q^{-m}=|D|/q^k\le\alpha/k$, and avoiding $D$ is equivalent
+to avoiding $u$. Write $a_n$ for the number of length-$n$ words over
+$\Sigma$ avoiding $u$ ($a_0=1$). Because $u$ is unbordered, appending
+$u$ to a $u$-free word of length $n-m$ cannot create an earlier
+occurrence of $u$ overlapping the final copy; therefore
+$a_n=qa_{n-1}-a_{n-m}$ for all $n\ge m$. Setting $b_n=a_n/q^n$, the
+sequence $(b_n)$ is nonincreasing, so
+$b_n=b_{n-1}-q^{-m}b_{n-m}\le(1-q^{-m})b_{n-1}$ for $n\ge m$. Taking
+exponential growth rates gives
+\[
+ h(X_D)\le\log q+\log(1-q^{-m})<\log q-\frac{\alpha}{qk}.
+\]
+
+\emph{Part~(1), zero-entropy endpoint.} For $k=1$, delete $q-1$ letters;
+for $k=2$, fix a linear order on $\Sigma$ and delete all
+$\binom{q}{2}=(q^2-q)/2$ strictly descending pairs, leaving only
+nondecreasing words (hence only constant cycles). For $k\ge3$, we retain
+the origin cycles in Mykkeltveit's Fourier crossing construction
+\cite{Mykkeltveit1972} using the rotated normalization of Zheng,
+Kingsford and Mar{\c{c}}ais
+\cite[Definition~3 and \S3.3]{ZhengKingsfordMarcais2021}.
+{\'A}lvarez, Becher, Mereb, Pajor and Soto
+\cite[Lemma~4]{AlvarezBecherMerebPajorSoto2024} showed that the cycles
+surviving these off-origin cuts are precisely the cyclic rotation orbits
+(pure-cycling-register cycles) mapped to the origin. This yields the
+finite zero-entropy endpoint directly as follows. Identify $\Sigma$ with
+$q$ distinct real numbers, put $\omega=e^{2\pi i/k}$, and set
+\[
+ f(w)=\sum_{j=0}^{k-1}w_j\omega^{j+1}
+ \qquad(w=w_0\cdots w_{k-1}\in\Sigma^k).
+\]
+Delete $w$ if and only if
+\begin{equation}\label{eq:fourier-rule}
+ \Im f(w)\le 0 < \Im(\omega^{-1}f(w)).
+\end{equation}
+Left cyclic rotation multiplies $f(w)$ by $\omega^{-1}$, so every word
+with $f(w)\neq0$ has $k$ distinct rotations whose values form a regular
+$k$-gon around~$0$; rotating by $\omega^{-1}$ crosses from
+$\{\Im\le0\}$ into $\{\Im>0\}$ exactly once, while words with $f(w)=0$
+are never deleted. Because the $q$ constant words all satisfy
+$f(c^k)=0$, we obtain
+$|D|=(q^k-|\{w:f(w)=0\}|)/k\le\lfloor(q^k-q)/k\rfloor$.
+
+If $w'$ is the next consecutive edge after $w$ in $B_q(k)$ (obtained by
+dropping $x=w_0$ and appending $y$), then
+$f(w')=\omega^{-1}f(w)+y-x$, so $\Im f(w')=\Im(\omega^{-1}f(w))$. Along
+any surviving periodic sequence of period $M$,
+rule~\eqref{eq:fourier-rule} forbids $\Im f$ from crossing from
+nonpositive to positive, so $\Im f$ is either everywhere positive or
+everywhere nonpositive along the period. Summing $f$ over the $M$
+consecutive $k$-windows weights every letter position by
+$\sum_{j=1}^k\omega^j=0$, forcing $\sum\Im f=0$ and hence $\Im f(w)=0$
+for every window $w$ on the orbit. Then
+$\Im(\omega^{-1}f(w))=\Im f(w')=0$ as well; since $\sin(2\pi/k)\neq0$
+for $k\ge3$, this forces $f(w)=0$ everywhere on the orbit, and the
+successor identity gives $y=x$. Thus every periodic sequence in $X_D$
+has period dividing $k$. In any finite digraph, a strongly connected
+component containing a vertex with two distinct internal outgoing edges
+admits two return walks of distinct first edges, whose powers of equal
+length can be concatenated freely to yield periodic points of unbounded
+least period and positive entropy. Consequently $h(X_D)=0$, while every
+constant sequence $c^\infty$ survives.
+
+\emph{Part~(2).} Every irreducible sofic shift $X$ of positive entropy
+admits a finite strongly connected right-resolving labelled presentation
+$G$ \cite[\S3.3]{LindMarcus2021}. Let $A$ be the edge-count adjacency
+matrix of $G$, with Perron root $\lambda>1$, period $\delta$, and
+positive right Perron vector $r$. Because $G$ is right-resolving, in any
+subshift of the edge shift of $G$ each length-$n$ label word arises from
+at most $|V(G)|$ edge paths, so $h(X)=\log\lambda$ and path and label
+entropies agree on every subshift of the edge shift and its label image.
+Assign each edge $e:u\to v$ the Parry transition probability
+$p_e=r_v/(\lambda r_u)$ \cite{Parry1964}; the projected label law is the
+unique measure of maximal entropy $\mu$ on $X$
+\cite[\S\S13.3--13.4]{LindMarcus2021}.
+
+Fix $1<c<1/\alpha$ and let $L$ be the least multiple of $\delta$ at
+least $ck$. Along every rooted closed edge-walk of length $L$, the Parry
+weights telescope to $\lambda^{-L}$, so the closed-walk law $\nu_L$ is
+uniform on the $\operatorname{tr}(A^L)\sim\delta\lambda^L$ rooted closed
+edge-walks of length $L$. By~\eqref{eq:closed-walk-transfer},
+$\nu_L(D)=(1+O(\tau^{L-k}))\mu(D)\le(1+o(1))\alpha/k$, so the event
+$\mathcal{E}$ that all $L$ circular $k$-labels avoid $D$ has probability
+$a\ge 1-L\nu_L(D)\ge 1-c\alpha-o(1)$, bounded away from~$0$ for large
+$k$. Condition on $\mathcal{E}$ and write $(E_1,\ldots,E_L)$ for the
+resulting rotation-invariant circular edge-walk, whose Shannon entropy
+is $\log(a\operatorname{tr}(A^L))=L\log\lambda-O(1)$. Because
+$A^{k-1}r=\lambda^{k-1}r$ and $\min_i r_i>0$, the number of admissible
+length-$(k-1)$ edge paths is at most $C\lambda^{k-1}$, whence
+$H(E_1,\ldots,E_{k-1})\le (k-1)\log\lambda+\log C$. Applying the chain
+rule as in~\eqref{eq:chain-rule} to $t=H(E_k\mid E_1,\ldots,E_{k-1})$
+gives
+\[
+ t\ge\frac{L\log\lambda-O(1)-(k-1)\log\lambda-\log C}{L-k+1}
+  =\log\lambda-O_{X,\alpha}(k^{-1}).
+\]
+For $k\ge2$, forming the stationary order-$(k-1)$ Markov chain on
+admissible $(k-1)$-edge paths from the conditioned $k$-edge marginal
+yields a stationary path process in the edge shift whose labels avoid
+$D$ and whose path entropy rate is $t$. By the right-resolving
+path-count bound,
+$\log|\mathcal{L}_n(X_D)|\ge H(E_1,\ldots,E_{k-1})+(n-k+1)t-\log|V(G)|$,
+and letting $n\to\infty$ proves $h(X_D)\ge t\ge h(X)-O_{X,\alpha}(k^{-1})$.
+\end{proof}
+
+Notice that the maximal-entropy hypothesis in
+Theorem~\ref{thm:entropy-jump}(2) is essential: under a biased Bernoulli
+law of parameter $p<\varepsilon<1/2$ on the binary full shift, deleting
+all $k$-words with at least $\varepsilon k$ ones removes exponentially
+small $\mu$-mass yet forces $h(X_D)$ below the binary entropy of
+$\varepsilon$, which can be arbitrarily small. In the uniform full
+shift, rearranging~\eqref{eq:full-shannon} at $h(X_D)=0$ with
+$L=k-1+s$ ($s\ge1$) also gives the explicit finite-length bound
+$|D|/q^k\ge (1-q^{-s})/(k-1+s)$, yielding
+$1/k-(\log k)/(k^2\log q)+O_q(k^{-2})$ at $s=\lceil\log_q k\rceil$.
+
+\section{Cardinality equivalence and leading constants for vertex shifts}\label{sec:vertex-shifts}
+
+For the vertex shift $X$ defined by a $0$--$1$ adjacency matrix $M$,
+cyclic rotation by $j$ fixes $\operatorname{tr}(M^{\gcd(k,j)})$
+cyclically admissible length-$k$ words, so Burnside's lemma gives
+\begin{equation}\label{eq:orbit-count}
+ C_X(k)=\frac{1}{k}\sum_{e\mid k}\varphi(k/e)\operatorname{tr}(M^e).
+\end{equation}
+We now prove Theorem~\ref{thm:zero-vs-unavoidable} and determine leading
+constants for regular and irregular vertex shifts.
+
+The proof of Theorem~\ref{thm:zero-vs-unavoidable} turns the zero-entropy
+hypothesis into a quantitative upper bound on the number $N$ of
+recurrent vertices surviving in the $(k-1)$-word digraph $G_D$ after
+deleting a minimum zero-entropy set $D$. Whenever two distinct recurrent
+vertices share a long prefix $\gamma$ of length $m=k-O(\log k)$, we can
+splice their two-sided periodic sequences across $\gamma$ in both
+directions (Figure~\ref{fig:splice}). Both splices cannot avoid $D$, or
+else the two cycles would merge into a branching strongly connected
+component of positive entropy. Hence at least one splice must contain a
+word $w=u\gamma v\in D$ straddling both ends of $\gamma$. Counting how
+many pairs $(x,y)$ each $(w,|u|)$ can explain via Cauchy--Schwarz forces
+$N=O_M(\lambda^{k-1}\sqrt{\log k/k})$, leaving so few surviving cycles
+that deleting one edge from each closes the gap $U_X(k)-Z_X(k)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+  % Sequence xi(x)
+  \node[left] at (-0.2,1.85) {$\xi(x)$:};
+  \draw[thick] (0,1.85) -- (3.0,1.85);
+  \fill[black!12] (3.0,1.60) rectangle (7.0,2.10);
+  \draw[thick] (3.0,1.60) rectangle (7.0,2.10);
+  \node at (5.0,1.85) {$\gamma\in\mathcal{L}_m(X)$};
+  \draw[thick] (7.0,1.85) -- (10.0,1.85);
+  \draw[thick] (1.3,1.76) -- (1.3,1.94);
+  \node[above,font=\scriptsize] at (2.15,1.90) {$u$ ($s$ letters)};
+  \node[above,font=\scriptsize] at (3.25,2.14) {$0$};
+  \node[above,font=\scriptsize] at (6.75,2.14) {$m-1$};
+
+  % Sequence xi(y)
+  \node[left] at (-0.2,0.75) {$\xi(y)$:};
+  \draw[thick] (0,0.75) -- (3.0,0.75);
+  \fill[black!12] (3.0,0.50) rectangle (7.0,1.00);
+  \draw[thick] (3.0,0.50) rectangle (7.0,1.00);
+  \node at (5.0,0.75) {$\gamma\in\mathcal{L}_m(X)$};
+  \draw[thick] (7.0,0.75) -- (10.0,0.75);
+  \draw[thick] (8.9,0.66) -- (8.9,0.84);
+  \node[above right,font=\scriptsize] at (7.12,0.80) {$v$ ($b-s$ letters)};
+
+  % Forward splice S_{x -> y}
+  \node[left] at (-0.2,-0.75) {$S_{x\to y}$:};
+  \draw[thick] (0,-0.75) -- (3.0,-0.75);
+  \fill[black!12] (3.0,-1.00) rectangle (7.0,-0.50);
+  \draw[thick] (3.0,-1.00) rectangle (7.0,-0.50);
+  \node at (5.0,-0.75) {$\gamma$};
+  \draw[thick] (7.0,-0.75) -- (10.2,-0.75);
+  \node[below left,font=\scriptsize] at (1.22,-0.80) {from $\xi(x)$};
+  \node[below right,font=\scriptsize] at (8.98,-0.80) {from $\xi(y)$};
+
+  % Dashed box showing forced word w = u gamma v in D
+  \draw[thick,dashed] (1.3,-1.25) rectangle (8.9,-0.22);
+  \node[above,font=\scriptsize] at (2.15,-0.70) {$u$};
+  \node[above,font=\scriptsize] at (7.95,-0.70) {$v$};
+  \node[below,font=\footnotesize] at (5.0,-1.35)
+    {any $w\in D$ in $S_{x\to y}$ must cross both ends of $\gamma$: $w=u\gamma v$ ($|w|=k$)};
+\end{tikzpicture}
+\caption{The splicing construction in the proof of
+Theorem~\ref{thm:zero-vs-unavoidable}. Two distinct recurrent vertices
+$x,y$ sharing the length-$m$ prefix $\gamma$ define valid two-sided
+splices $S_{x\to y}$ and $S_{y\to x}$. Because $h(X_D)=0$, at least one
+splice must contain a forbidden $k$-word $w=u\gamma v\in D$ straddling
+both ends of $\gamma$.}
+\label{fig:splice}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zero-vs-unavoidable}]
+Let $l,r>0$ be left and right Perron eigenvectors of $M$ normalized by
+$l^\top r=1$, so that every admissible length-$k$ word $w$ has Parry
+probability $l_{w_1}r_{w_k}/\lambda^{k-1}$. Let
+$D\subseteq\mathcal{L}_k(X)$ minimize $|D|$ subject to $h(X_D)=0$. By
+Theorem~\ref{thm:stationary-unavoidable} applied to the Parry measure
+and comparability of Parry cylinder probabilities, we have
+\begin{equation}\label{eq:parry-order}
+ |D|=Z_X(k)=O_M(\lambda^{k-1}/k),\qquad
+ U_X(k)\ge Z_X(k)=\Omega_M(\lambda^{k-1}/k).
+\end{equation}
+
+Let $G_D$ be the surviving digraph with vertex set $\mathcal{L}_{k-1}(X)$
+and edge set $\mathcal{L}_k(X)\setminus D$ (with an edge
+$w_1\cdots w_{k-1}\to w_2\cdots w_k$ for each $w\in\mathcal{L}_k(X)\setminus D$). Because $h(X_D)=0$, every
+strongly connected component of $G_D$ containing a directed cycle is a
+single simple directed cycle (as noted in the proof of
+Theorem~\ref{thm:entropy-jump}(1)). Call the vertices lying on these
+cycles \emph{recurrent}, and let $N$ be their number. Each recurrent
+vertex $x\in\mathcal{L}_{k-1}(X)$ determines a unique rooted two-sided
+periodic sequence $\xi(x)\in X_D$ whose block at positions
+$0,\ldots,k-2$ is $x$, and shifting by one position permutes the
+recurrent vertices bijectively.
+
+Set $b=\lceil\log_\lambda k\rceil+2$ and $m=k-b$ (taking $k$ large
+enough that $m\ge1$). By $M^s r=\lambda^s r$ and $l^\top M^s=\lambda^s
+l^\top$, there is a constant $C=C(M)\ge1$ such that every admissible
+word has at most $C\lambda^s$ admissible extensions of length $s$ on
+either side, and $|\mathcal{L}_m(X)|\le C\lambda^m$. For each
+$\gamma\in\mathcal{L}_m(X)$, let $n_\gamma$ count the recurrent vertices
+beginning with $\gamma$. Cauchy--Schwarz gives
+\begin{equation}\label{eq:cs-lower}
+ \sum_{\gamma\in\mathcal{L}_m(X)} n_\gamma^2
+ \ge\frac{N^2}{C\lambda^m}.
+\end{equation}
+
+Take any two distinct recurrent vertices $x,y$ counted by the same
+$n_\gamma$, so $\xi(x)[i]=\xi(y)[i]=\gamma_i$ for $0\le i\le m-1$.
+Define the forward splice $S_{x\to y}$ coordinatewise by
+$S_{x\to y}[i]=\xi(x)[i]$ for $i<0$ and $S_{x\to y}[i]=\xi(y)[i]$ for
+$i\ge0$, and define the reverse splice $S_{y\to x}$ symmetrically.
+Because $\xi(x)[0]=\xi(y)[0]=\gamma_0$, the transition from $i=-1$ to
+$i=0$ occurs in $\xi(x)$, so both splices are admissible two-sided
+sequences in the $1$-step vertex shift $X$; moreover,
+$S_{x\to y}[i]=\xi(x)[i]$ holds for all $i\le m-1$.
+
+We claim that at least one of $S_{x\to y}$ and $S_{y\to x}$ contains a
+word in $D$. Indeed, if both avoided $D$, then the length-$(k-1)$ blocks
+of $S_{x\to y}$ from index $-(k-1)$ to~$0$ would trace a directed walk
+in $G_D$ from $\xi(x)[-(k-1)..-1]$ (on the cycle of $x$) to $y$ (on the
+cycle of $y$), and $S_{y\to x}$ would trace a directed walk in $G_D$
+from the cycle of $y$ to $x$. All vertices along both cycles and walks
+would then lie in a single strongly connected component of $G_D$, which
+is a simple directed cycle. Within that cycle every vertex has unique
+outgoing continuation, so the walk of $S_{x\to y}$ from
+$\xi(x)[-(k-1)..-1]$ onward must coincide with $\xi(x)$; reading the
+block at positions $0,\ldots,k-2$ then gives $y=x$, a contradiction.
+
+Any $k$-factor $w\in D$ occurring in $S_{x\to y}$ must cross both ends
+of $\gamma$, because all factors lying in $(-\infty..m-1]$ or
+$[0..\infty)$ already occur in $\xi(x)$ or $\xi(y)$ and avoid $D$. Thus
+$w=u\gamma v$ with $|u|=s\ge1$ and $|v|=b-s\ge1$. Fix $w\in D$ and
+$s\in\{1,\ldots,b-1\}$, which determine $u$, $\gamma$, and $v$ uniquely.
+Shifting $x$ backwards by $s$ steps along its cycle yields a recurrent
+vertex $x^{(-s)}\in\mathcal{L}_{k-1}(X)$ starting with $u\gamma$ (of
+length $s+m=k-b+s\le k-1$), leaving $b-1-s$ unspecified trailing
+letters; by bijectivity of the shift on recurrent vertices, at most
+$C\lambda^{b-1-s}$ choices of $x$ exist. Similarly, $y$ starts with
+$\gamma v$ (of length $m+b-s=k-s\le k-1$), leaving $s-1$ unspecified
+trailing letters, so at most $C\lambda^{s-1}$ choices of $y$ exist.
+Multiplying gives at most $C^2\lambda^{b-2}$ ordered pairs $(x,y)$ for
+each pair $(w,s)$. Accounting for the $N$ diagonal pairs $x=y$, both
+splice directions, and the $b-1$ splits $s$, we obtain
+\begin{equation}\label{eq:cs-upper}
+ \sum_{\gamma\in\mathcal{L}_m(X)} n_\gamma^2
+ \le N+2C^2(b-1)|D|\lambda^{b-2}.
+\end{equation}
+Combining~\eqref{eq:cs-lower} and~\eqref{eq:cs-upper} with
+$N\le|\mathcal{L}_{k-1}(X)|\le C\lambda^{k-1}$ and
+\eqref{eq:parry-order} gives
+\[
+ \left(\frac{N}{\lambda^{k-1}}\right)^2
+ \le C^2\lambda^{1-b}+2C^3(b-1)|D|\lambda^{-k}
+ =O_M\!\left(\frac{\log k}{k}\right),
+\]
+whence $N=O_M(\lambda^{k-1}\sqrt{\log k/k})$.
+
+Finally, the number of surviving cycles of length less than $k/2$ is at
+most $\sum_{j<k/2}\operatorname{tr}(M^j)=O_M(\lambda^{k/2})$. All
+remaining surviving cycles are pairwise vertex-disjoint and each uses at
+least $k/2$ recurrent vertices, so at most $2N/k$ of them exist.
+Deleting one edge from each surviving cycle leaves $G_D$ acyclic,
+proving
+\[
+ 0\le U_X(k)-Z_X(k)
+ \le O_M(\lambda^{k/2})+\frac{2N}{k}
+ =O_M\!\left(\frac{\lambda^{k-1}}{k}\sqrt{\frac{\log k}{k}}\right).
+\]
+Together with~\eqref{eq:parry-order}, this yields
+$Z_X(k)/U_X(k)\to 1$.
+\end{proof}
+
+We now specialize to vertex shifts of constant out-degree and then
+analyze irregular matrices.
+
+\begin{corollary}\label{cor:regular-unavoidable}
+Let $M$ be a strongly connected $0$--$1$ adjacency matrix with constant
+row sum $d\ge2$, and let $X$ be its vertex shift. Write
+$\pi_*=\max_i\pi_i$, where $\pi$ is the stationary distribution of
+$M/d$. Then, as $k\to\infty$,
+\begin{equation}\label{eq:regular-unavoidable}
+ U_X(k)=\frac{d^{k-1}}{\pi_* k}
+        \left(1+O\!\left(\frac{\log k}{k}\right)\right),
+ \qquad
+ Z_X(k)=\frac{d^{k-1}}{\pi_* k}
+        \left(1+O\!\left(\frac{\log k}{k}\right)\right).
+\end{equation}
+If $M$ has period $\delta$, then $C_X(k)=0$ for $\delta\nmid k$, and
+$U_X(k)/C_X(k)\to 1/(\delta d\pi_*)$ along multiples of $\delta$. This
+limit equals~$1$ if and only if some letter can follow every letter in
+its preceding cyclic class; in particular, for primitive $M$ it
+equals~$1$ if and only if some column of $M$ consists entirely of ones.
+\end{corollary}
+
+\begin{proof}
+Represent $X$ by the graph of $M$ with each edge labelled by its head
+vertex and transition matrix $P=M/d$. Every admissible length-$k$ word
+$w$ has stationary probability $\pi_{w_1}d^{-(k-1)}\le\pi_*d^{-(k-1)}$,
+so the probability lower bound of
+Theorem~\ref{thm:stationary-unavoidable} immediately gives the lower
+bound in~\eqref{eq:regular-unavoidable} for every $D$ with $h(X_D)=0$.
+For the upper bound, choose a letter $z$ with $\pi_z=\pi_*$ and take the
+unavoidable set from Theorem~\ref{thm:stationary-unavoidable} with
+preferred letter $z$. Words in $D$ starting with $z$ have probability
+$\pi_*d^{-(k-1)}$ each, while the remaining words in $D$ have individual
+probability at least $(\min_i\pi_i)d^{-(k-1)}$ and exponentially small
+total mass, yielding~\eqref{eq:regular-unavoidable}.
+
+Along multiples of $\delta$, cyclic decomposition gives
+$\operatorname{tr}(M^k)\sim\delta d^k$. Proper divisors
+in~\eqref{eq:orbit-count} contribute $O(kd^{k/2})$ before division by
+$k$, so $C_X(k)\sim\delta d^k/k$. Each cyclic class has total stationary
+mass $1/\delta$, whence $d\pi_j=\sum_i\pi_i M_{ij}\le 1/\delta$. Since
+every $\pi_i$ is positive, equality holds if and only if $M_{ij}=1$ for
+every $i$ in the cyclic class preceding $j$.
+\end{proof}
+
+Compared with the full $d$-letter de Bruijn benchmark
+$N_d(k)\sim d^k/k$, Corollary~\ref{cor:regular-unavoidable} inflates the
+leading constant by the exact factor $1/(d\pi_*)\ge\delta$. When every
+column also has sum $d$ on a $q$-letter alphabet, $\pi_*=1/q$. For the
+Kautz digraph $K(d,k)$ on $k$-letter words over $q=d+1$ letters with
+consecutive letters distinct, $U_X(k)$ equals the minimum feedback
+vertex set size of $K(d,k)$, and
+Corollary~\ref{cor:regular-unavoidable} recovers the fixed-$d$ leading
+asymptotic $(d+1)d^{k-1}/k$ studied in
+\cite{XuWuHuangYang2007Kautz,XuYinZhangHuang2014}. Note that for any
+loopless matrix $M$, the $k$-factors on orbits of periods dividing $k$
+(where $w_k\to w_1$ is an edge, so $w_k\neq w_1$) and on orbits of
+periods dividing $k-1$ (where $w_k=w_1$) are disjoint, giving the
+elementary packing bound $U_X(k)\ge C_X(k)+C_X(k-1)$, which already
+explains the Kautz factor $(d+1)/d=1+1/d$. Reversing words gives the
+analogous leading term for constant column sums. As a primitive example
+with a constant-factor gap, partition nine letters into three classes of
+three, allow every move between distinct classes, and allow each letter
+to repeat itself; the resulting primitive matrix has row and column
+sum~$7$, so $U_X(k)/C_X(k)\to 9/7$ and
+$U_X(k)-C_X(k)\sim 2\cdot 7^{k-1}/k$.
+
+For a general primitive matrix $M$ with Perron root $\lambda>1$ and
+normalized left and right Perron vectors $l,r>0$ ($l^\top r=1$), the
+Parry measure yields the lower bound
+\[
+ Z_X(k)\ge\frac{1-o(1)}{(\max_i l_i)(\max_j r_j)}\,\frac{\lambda^{k-1}}{k},
+\]
+while periodic orbits give $U_X(k)\ge C_X(k)\sim\lambda^k/k$. For upper
+bounds, extending a length-$(k-1)$ word on either its left or right
+endpoint depending on which side has smaller degree can strictly beat
+uniformly one-sided extensions.
+
+\begin{proposition}\label{prop:two-ended}
+Let $M$ be a primitive $0$--$1$ matrix with Perron root $\lambda>1$, let
+$X$ be its vertex shift, and let $l$ be a positive left Perron vector of
+$M$. Write $d_j^+=\sum_s M_{js}$ and $d_z^-=\sum_s M_{sz}$. Then, for
+every letter $z$,
+\begin{equation}\label{eq:two-ended}
+ \limsup_{k\to\infty}\frac{k\,U_X(k)}{\lambda^{k-1}}
+ \le\frac{\sum_j l_j\min(d_z^-,d_j^+)}{\lambda l_z}
+ \le\frac{\sum_j l_j}{l_z}.
+\end{equation}
+The same inequalities hold with a positive right Perron vector $r$ in
+place of $l$ and $d^+,d^-$ interchanged.
+\end{proposition}
+
+\begin{proof}
+Normalize $l^\top r=1$ with $r>0$ the right Perron vector. Choose
+$g=\lceil B\log k\rceil$ and $n=k-1-g$, with $B$ large enough that
+$(M^g)_{ij}=\lambda^g r_i l_j(1+O(k^{-2}))$ uniformly in $i,j$. Take an
+unavoidable set $D_0\subseteq\mathcal{L}_n(X)$ from
+Theorem~\ref{thm:stationary-unavoidable} with preferred letter $z$ under
+the Parry measure. Its words starting with $z$ have total Parry
+probability $1/n+O(\log n/n^2)=1/k+O(\log k/k^2)$, while the rest have
+exponentially small probability.
+
+Extend every word of $D_0$ on the right by all admissible $g$-letter
+continuations to obtain an unavoidable set $E$ of length-$(k-1)$ words.
+Each word $w\in D_0$ starting in $z$ and ending in $i$ has Parry
+probability $\mu(w)=l_z r_i/\lambda^{n-1}$ and yields $(M^g)_{ij}$
+length-$(k-1)$ words ending in $j$, where
+\[
+ \frac{(M^g)_{ij}}{\mu(w)}
+ =\frac{\lambda^{n-1}}{l_z r_i}\cdot
+  \lambda^g r_i l_j\bigl(1+O(k^{-2})\bigr)
+ =\frac{\lambda^{k-2}l_j}{l_z}\bigl(1+O(k^{-2})\bigr),
+\]
+with $r_i$ cancelling. Multiplying by $\mu(w)$ and summing over
+$w\in D_0$ starting with $z$ shows that the number of words in $E$ from
+$z$ to $j$ is $(\lambda^{k-2}/k)(l_j/l_z)(1+O_M(\log k/k))$, while words
+starting elsewhere total $O_M(\lambda^{k-2}e^{-ck})$.
+
+For each word $u\in E$ starting in $z$ and ending in $j$, include in $D$
+all $d_z^-$ admissible one-letter left extensions $su$ if
+$d_z^-\le d_j^+$, and all $d_j^+$ admissible one-letter right extensions
+$ut$ otherwise; cover exceptional words starting outside $z$ by all
+right extensions. Every two-sided sequence in $X$ contains a word from
+$E$ and hence a word in $D$, proving the first inequality
+in~\eqref{eq:two-ended}. The second follows from
+$\sum_j l_jd_j^+=\lambda\sum_j l_j$, and word reversal yields the
+version with $r$.
+\end{proof}
+
+Three short examples illustrate the scope of
+Theorem~\ref{thm:zero-vs-unavoidable} and
+Proposition~\ref{prop:two-ended}.
+
+\begin{example}\label{ex:irregular-shifts}\leavevmode
+\begin{enumerate}
+ \item \emph{All-ones row or column and the Golden Mean shift.}
+ If column $z$ of a primitive matrix $M$ consists entirely of ones, then
+ $\lambda l_z=\sum_i l_i$, so~\eqref{eq:two-ended} matches the
+ periodic-orbit lower bound $C_X(k)\sim\lambda^k/k$ (and similarly for
+ an all-ones row by reversal). Combined with
+ Theorem~\ref{thm:zero-vs-unavoidable}, this gives
+ $Z_X(k)\sim U_X(k)\sim C_X(k)\sim\lambda^k/k$. For the Golden Mean
+ shift $M=\bigl(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\bigr)$
+ ($\phi=(1+\sqrt{5})/2$), exact equality
+ $U_{\mathrm{GM}}(k)=C_{\mathrm{GM}}(k)$ for all $k\ge2$ was already
+ established by Champarnaud, Hansel and Perrin
+ \cite[Theorem~3]{ChamparnaudHanselPerrin2004};
+ Theorem~\ref{thm:zero-vs-unavoidable} adds the matching zero-entropy
+ asymptotic $Z_{\mathrm{GM}}(k)\sim\phi^k/k$ (whereas the Parry
+ cylinder bound alone gives only $(1+\phi^{-2})\phi^{k-1}/k$).
+ \item \emph{Strict two-ended improvement.} Consider the vertex shift
+ $X_0$ of the symmetric primitive matrix
+ \[
+  M_0=\begin{pmatrix}
+   1 & 0 & 0 & 1\\
+   0 & 0 & 0 & 1\\
+   0 & 0 & 0 & 1\\
+   1 & 1 & 1 & 0
+  \end{pmatrix},
+ \]
+ which has Perron root $\lambda=2$ and Perron vector
+ $v=(2,1,1,2)^\top$. Both one-ended upper bounds
+ in~\eqref{eq:two-ended} give $(\sum_i v_i)/\max_i v_i=3$. At $z=1$,
+ however, $d_1^-=2$ and $(d_1^+,\ldots,d_4^+)=(2,1,1,3)$,
+ so~\eqref{eq:two-ended} gives
+ $(2\cdot2+1\cdot1+1\cdot1+2\cdot2)/(2\cdot2)=5/2$, matching the Parry
+ lower bound $v^\top v/(\max_i v_i)^2=10/4=5/2$. Thus
+ $U_{X_0}(k)\sim Z_{X_0}(k)\sim\frac{5}{2}\cdot 2^{k-1}/k$, strictly
+ below both one-ended bounds.
+ \item \emph{Periodicity prevents convergence.} Let $X$ be the vertex
+ shift of the complete directed bipartite graph $K_{a,c}$ with distinct
+ class sizes $a\neq c$ and $ac>1$, which is irreducible of period~$2$
+ with $\lambda=\sqrt{ac}$. Under the Parry walk each class has
+ stationary mass $1/2$. For even $k=2m$, every $k$-word has Parry
+ probability $1/(2(ac)^m)$, so Theorem~\ref{thm:stationary-unavoidable}
+ yields $kU_X(k)/\lambda^{k-1}\to 2\sqrt{ac}$. For odd $k=2m+1$, a
+ $k$-word starting in a class of size $s$ has probability
+ $1/(2s(ac)^m)$; choosing a preferred letter in the smaller class in
+ Theorem~\ref{thm:stationary-unavoidable} matches the
+ maximum-probability lower bound and yields
+ $kU_X(k)/\lambda^{k-1}\to 2\min(a,c)<2\sqrt{ac}$, with
+ the same two limits for $Z_X(k)$.
+\end{enumerate}
+\end{example}
+
+\section{Open problems}\label{sec:open}
+
+Two natural questions remain open.
+
+\begin{enumerate}
+ \item \emph{General primitive vertex shifts.} By
+ Example~\ref{ex:irregular-shifts}(3), periodicity can prevent
+ $kU_X(k)/\lambda^{k-1}$ from converging. For a \emph{primitive}
+ $0$--$1$ matrix $M$ with Perron root $\lambda>1$, does the limit
+ $\lim_{k\to\infty}kU_X(k)/\lambda^{k-1}$ (equivalently for $Z_X(k)$ by
+ Theorem~\ref{thm:zero-vs-unavoidable}) always exist, and what is its
+ value? A concrete test case is the symmetric primitive matrix
+ \[
+  M=\begin{pmatrix}
+   1 & 1 & 1 & 0\\
+   1 & 1 & 0 & 1\\
+   1 & 0 & 1 & 0\\
+   0 & 1 & 0 & 0
+  \end{pmatrix},
+ \]
+ whose Perron root $\lambda\approx 2.5321$ is the largest root of
+ $x^3-3x^2+3$; for $v$ satisfying $Mv=\lambda v$ with $v_1=1$,
+ \eqref{eq:orbit-count} and~\eqref{eq:two-ended} give
+ \[
+  \lambda
+  \le\liminf_{k\to\infty}\frac{k\,U_X(k)}{\lambda^{k-1}}
+  \le\limsup_{k\to\infty}\frac{k\,U_X(k)}{\lambda^{k-1}}
+  \le\sum_i v_i\approx 2.8794.
+ \]
+ \item \emph{Sharpness of the periodic-orbit bound.}
+ Corollary~\ref{cor:regular-unavoidable} characterizes asymptotic
+ sharpness $U_X(k)\sim C_X(k)$ along multiples of the period for
+ constant-out-degree vertex shifts, while
+ Example~\ref{ex:irregular-shifts}(1) and the loopless bound
+ $U_X(k)\ge C_X(k)+C_X(k-1)$ provide sufficient conditions and
+ obstructions for arbitrary primitive matrices. Which primitive $0$--$1$
+ matrices satisfy $U_X(k)\sim C_X(k)$? Champarnaud, Hansel and Perrin
+ \cite{ChamparnaudHanselPerrin2004} proved $U_X(k)=C_X(k)$ for shifts
+ forbidding $a^n$ when $k\ge n$; which shifts of finite type satisfy
+ $U_X(k)=C_X(k)$ identically for every $k\ge1$?
+\end{enumerate}
+
+% \section*{Acknowledgements}
+% Supply acknowledgements prior to submission.
+
+\section*{Declarations}
+\noindent\textbf{Funding.} Not applicable.\\
+\noindent\textbf{Competing interests.} The author declares no competing interests.\\
+\noindent\textbf{Data availability.} Data sharing is not applicable to this article as no datasets were generated or analyzed.\\
+\noindent\textbf{Declaration of AI.} Generative AI systems, specifically
+OpenAI Codex (GPT-series models) and Google Antigravity (Gemini-series
+models), were used extensively throughout this work under the author's
+direction, including problem formulation, proof discovery and
+development, finite-case computational checks, literature and citation
+verification, TikZ diagram coding, and manuscript drafting and revision.
+The proofs rely only on the cited mathematical results and do not depend
+on computational verification. This extensive use of AI is disclosed
+transparently, and the author takes full responsibility for all
+mathematical arguments, citations, and claims in the manuscript.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
